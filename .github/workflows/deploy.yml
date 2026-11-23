@@ -24,7 +24,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: 检出仓库代码
@@ -72,6 +72,24 @@ jobs:
         with:
           path: '_site'
 
+      # 首次部署失败不直接判死整个任务（continue-on-error），交给下面的兜底步骤重试一次
       - name: 部署到 GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      # GitHub 偶发 artifact 元数据抖动（上传成功但 deploy 查不到 github-pages）：
+      # 首次部署失败时，换一个 artifact 名重新打包上传并重试部署一次。
+      - name: 兜底重新打包静态资源
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+          name: 'github-pages-retry'
+
+      - name: 重试部署到 GitHub Pages
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: 'github-pages-retry'
