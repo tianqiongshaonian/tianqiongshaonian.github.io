@@ -21,17 +21,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: 检出仓库代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 设置 Python 运行环境
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -65,31 +62,34 @@ jobs:
           du -sh _site/
 
       - name: 配置 GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: 打包静态网页资源
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '_site'
+          include-hidden-files: true
 
-      # 首次部署失败不直接判死整个任务（continue-on-error），交给下面的兜底步骤重试一次
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # 首次部署若遇到 GitHub artifact 元数据索引延迟，不直接失败，交由下方等待后重试
       - name: 部署到 GitHub Pages
         id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
-      # GitHub 偶发 artifact 元数据抖动（上传成功但 deploy 查不到 github-pages）：
-      # 首次部署失败时，换一个 artifact 名重新打包上传并重试部署一次。
-      - name: 兜底重新打包静态资源
+      - name: 等待 artifact 元数据索引完成
         if: steps.deployment.outcome == 'failure'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '_site'
-          name: 'github-pages-retry'
+        run: |
+          echo "[!] 首次部署失败，等待 10 秒后针对同一 github-pages artifact 重试..."
+          sleep 10
 
       - name: 重试部署到 GitHub Pages
         if: steps.deployment.outcome == 'failure'
         id: deployment_retry
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: 'github-pages-retry'
+        uses: actions/deploy-pages@v5
