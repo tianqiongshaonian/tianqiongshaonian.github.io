@@ -1,0 +1,41 @@
+  <aside id="siteSidebar" class="site-sidebar" aria-label="侧边导航">
+    <div class="site-sidebar-head">
+      <a href="{nav_home_href}" class="site-sidebar-brand">
+        <span class="site-sidebar-logo"><i class="fa-solid fa-server"></i></span>
+        <span class="site-sidebar-brand-text">
+          <strong id="brandName" class="site-sidebar-brand-name" data-i18n="brand.name">{escape(brand_name)}</strong>
+          <span class="site-live-badge">
+            <i class="fa-solid fa-circle"></i>
+            <span data-i18n="brand.live">实时监控</span>
+          </span>
+        </span>
+      </a>
+      <button type="button" id="siteSidebarClose" class="site-sidebar-close" aria-label="关闭导航菜单">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="主导航">
+      <span class="sidebar-nav-label" data-i18n="nav.label">功能导航</span>
+      <a href="{nav_home_href}" class="sidebar-nav-link {nav_home_active_class}">
+        <span class="sidebar-nav-icon blue"><i class="fa-solid fa-chart-line"></i></span>
+        <span data-i18n="nav.stock">库存监控</span>
+      </a>
+      <a href="{nav_ip_href}" class="sidebar-nav-link {nav_ip_active_class}">
+        <span class="sidebar-nav-icon amber"><i class="fa-solid fa-right-left"></i></span>
+        <span data-i18n="nav.ip">更换IP</span>
+      </a>
+      <a href="{nav_refund_href}" class="sidebar-nav-link {nav_refund_active_class}">
+        <span class="sidebar-nav-icon green"><i class="fa-solid fa-rotate-left"></i></span>
+        <span data-i18n="nav.refund">退款教程</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="{escape(tg_channel)}" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i>
+        <span data-i18n="sidebar.telegram">Telegram 补货频道</span>
+      </a>
+    </div>
+  </aside>
+  <div id="siteSidebarBackdrop" class="site-sidebar-backdrop" aria-hidden="true"></div>

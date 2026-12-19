@@ -37,7 +37,7 @@ class Config:
         "🌐 <b>流量带宽</b>：{band} / {bandwidth}\n"
         "🏢 <b>机房节点</b>：{datacenter}\n"
         "💵 <b>官方价格</b>：<b>${price} / {billing_cycle}</b>\n"
-        "🎟 <b>优惠码</b>：<code>{promo_code}</code> ({discount_text})\n\n"
+        "🎟 <b>优惠码</b>：{promo_line}\n\n"
         "👉 <a href=\"{buy_url}\"><b>【点击立即直达抢购】</b></a>\n"
         "🌐 <a href=\"{site_url}\"><b>【查看更多方案库存监控】</b></a>"
     )
@@ -65,9 +65,17 @@ class Config:
         # 返利推广与优惠码
         aff = self.raw_data.get("affiliate", {})
         self.aff_id = str(aff.get("aff_id", "78613"))
-        self.promo_code = aff.get("promo_code", "BWHCXZAVFBVY")
-        self.discount_text = aff.get("discount_text", "6.78% 循环优惠")
-        self.discount_rate = float(aff.get("discount_rate", 0.0678))
+        self.promo_code = aff.get("promo_code", "")
+        self.promo_valid = bool(aff.get("promo_valid", False))
+        self.promo_status = aff.get("promo_status", "unverified")
+        self.promo_message = aff.get("promo_message", "")
+        self.promo_verified_at = aff.get("promo_verified_at", "")
+        self.promo_verified_domain = aff.get("promo_verified_domain", "")
+        self.promo_checked_product_id = str(aff.get("promo_checked_product_id", ""))
+        self.promo_recurring = bool(aff.get("promo_recurring", False))
+        self.discount_text = aff.get("discount_text", "待校验")
+        self.discount_rate = float(aff.get("discount_rate", 0.0)) if self.promo_valid else 0.0
+        self.promo_checker = aff.get("promo_checker", {})
 
         # 社交媒体与推送渠道
         social = self.raw_data.get("social", {})

@@ -26,34 +26,24 @@ jobs:
     steps:
       - name: 检出仓库代码
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: 设置 Python 运行环境
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
-      - name: 生成最新页面与站点地图
+      - name: 生成最新中英文页面与站点地图
         run: |
-          echo "[*] 使用当前最新时间戳重新生成页面..."
-          python -u -c "
-          import json
-          from datetime import datetime, timezone, timedelta
-
-          # 将 data/products.json 中的探测时间戳刷新为当前北京时间
-          with open('data/products.json', 'r', encoding='utf-8') as f:
-              data = json.load(f)
-          bj = datetime.now(timezone.utc) + timedelta(hours=8)
-          data['updated_at'] = bj.strftime('%Y-%m-%d %H:%M:%S')
-          with open('data/products.json', 'w', encoding='utf-8') as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
-          print(f'[✓] 时间戳已刷新: {data[\"updated_at\"]}')
-          "
           python -u frontend/build.py
 
       - name: 组装部署目录（仅包含上线所需文件）
         run: |
           mkdir -p _site
-          cp index.html sitemap.xml robots.txt llms.txt llms-full.txt _site/
+          cp index.html ip-change.html refund.html sitemap.xml robots.txt llms.txt llms-full.txt llms-en.txt llms-full-en.txt _site/
+          mkdir -p _site/en
+          cp en/*.html _site/en/
           cp google9b87d635a3f419de.html _site/ 2>/dev/null || true
           cp -r data/ _site/data/
           cp -r static/ _site/static/

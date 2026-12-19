@@ -1,0 +1,68 @@
+  <main class="guide-page">
+    <article class="guide-article">
+      <header class="guide-header">
+        <span class="guide-kicker">BANDWAGONHOST REFUND GUIDE</span>
+        <h1 data-i18n="refund.title">搬瓦工退款教程</h1>
+        <p class="guide-lead" data-i18n="refund.lead">
+          搬瓦工官方提供 30 天退款保障，但需符合服务条款。符合条件的订单可通过官方 Refund 页面提交全额退款申请。
+        </p>
+        <div class="guide-meta">
+          <span><i class="fa-regular fa-calendar"></i> <span data-i18n="refund.updated">更新：</span>{escape(updated_at)}</span>
+          <span><i class="fa-solid fa-shield-halved"></i> <span data-i18n="refund.policy">官方政策：30 天退款保障</span></span>
+        </div>
+      </header>
+
+      <a class="official-link-card" href="{refund_url}" target="_blank" rel="noopener noreferrer">
+        <span class="official-link-icon"><i class="fa-solid fa-rotate-left"></i></span>
+        <span class="official-link-body">
+          <span class="official-link-label" data-i18n="refund.officialUrlLabel">官方退款申请网址</span>
+          <strong>{refund_url}</strong>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square official-link-arrow"></i>
+      </a>
+
+      <section class="guide-section">
+        <h2 data-i18n="refund.stepsTitle">退款步骤</h2>
+        <ol class="guide-steps">
+          <li>
+            <b data-i18n="refund.step1.title">确认购买时间与资格</b>
+            <span data-i18n="refund.step1.desc">购买需在 30 天内，并符合搬瓦工 Terms of Service；最终是否可退以官方审核为准。</span>
+          </li>
+          <li>
+            <b data-i18n="refund.step2.title">登录客户中心</b>
+            <span data-i18n="refund.step2.desc">使用购买时的搬瓦工账号登录官方客户中心。</span>
+          </li>
+          <li>
+            <b data-i18n="refund.step3.title">打开官方退款页面</b>
+            <span>
+              <span data-i18n="refund.step3.prefix">访问 </span><a href="{refund_url}" target="_blank" rel="noopener noreferrer">{refund_url}</a><span data-i18n="refund.step3.primary">；主站入口为 </span><a href="{refund_primary_url}" target="_blank" rel="noopener noreferrer">{refund_primary_url}</a><span data-i18n="refund.step3.suffix">。</span>
+            </span>
+          </li>
+          <li>
+            <b data-i18n="refund.step4.title">选择订单并提交申请</b>
+            <span data-i18n="refund.step4.desc">按页面提示选择要退款的订单并提交全额退款请求；系统会将请求转交账单部门。</span>
+          </li>
+          <li>
+            <b data-i18n="refund.step5.title">查看邮件与工单</b>
+            <span data-i18n="refund.step5.desc">留意注册邮箱和客户中心工单回复；如官方需要补充信息，在原工单中回复即可。</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2 data-i18n="refund.notesTitle">注意事项</h2>
+        <ul class="guide-list">
+          <li data-i18n="refund.note1">退款前请先备份 VPS 数据；退款通过后，对应服务通常会被取消。</li>
+          <li data-i18n="refund.note2">退款资格受购买时间、服务条款和使用情况等因素影响，以官方审核结果为准。</li>
+          <li data-i18n="refund.note3">不要向第三方提供账号密码，所有申请均在官方页面和工单中完成。</li>
+        </ul>
+      </section>
+
+      <div class="guide-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <p data-i18n="refund.officialNote">
+          官方知识库说明：搬瓦工提供 30 天退款保障（受服务条款约束）。提交申请后，系统会代表你向账单部门发起请求。
+        </p>
+      </div>
+    </article>
+  </main>

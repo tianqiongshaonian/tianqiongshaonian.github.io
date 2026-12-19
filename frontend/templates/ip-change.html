@@ -1,0 +1,76 @@
+  <main class="guide-page">
+    <article class="guide-article">
+      <header class="guide-header">
+        <span class="guide-kicker">OFFICIAL REQUEST IP CHANGE</span>
+        <h1 data-i18n="ip.title">搬瓦工更换 IP</h1>
+        <p class="guide-lead">
+          <span data-i18n="ip.leadPrefix">搬瓦工更换 IP 通过官方 Request IP Change 页面申请，官方当前页面显示费用为</span>
+          <strong>US${ip_change_fee_usd}</strong><span data-i18n="ip.leadSuffix">。</span>
+        </p>
+      </header>
+
+      <a class="official-link-card" href="{ip_change_url}" target="_blank" rel="noopener noreferrer">
+        <span class="official-link-icon"><i class="fa-solid fa-right-left"></i></span>
+        <span class="official-link-body">
+          <span class="official-link-label" data-i18n="ip.officialUrlLabel">官方换 IP 网址</span>
+          <strong>{ip_change_url}</strong>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square official-link-arrow"></i>
+      </a>
+
+      <div class="guide-facts">
+        <div class="guide-fact">
+          <span data-i18n="ip.feeLabel">当前费用</span>
+          <strong>US${ip_change_fee_usd}</strong>
+        </div>
+        <div class="guide-fact">
+          <span data-i18n="ip.newIpLabel">新 IP</span>
+          <strong data-i18n="ip.newIpValue">随机 IPv4</strong>
+        </div>
+        <div class="guide-fact">
+          <span data-i18n="ip.dataLabel">数据</span>
+          <strong data-i18n="ip.dataValue">保留，建议先备份</strong>
+        </div>
+      </div>
+
+      <section class="guide-section">
+        <h2 data-i18n="ip.processTitle">官方处理流程</h2>
+        <ol class="guide-steps">
+          <li>
+            <b data-i18n="ip.step1.title">提交申请并付款</b>
+            <span data-i18n="ip.step1.desc">登录搬瓦工账号，在官方 Request IP Change 页面提交申请。</span>
+          </li>
+          <li>
+            <b data-i18n="ip.step2.title">分配随机 IPv4</b>
+            <span data-i18n="ip.step2.desc">官方收到付款后，从可用地址池中分配一个新的随机 IPv4 地址。</span>
+          </li>
+          <li>
+            <b data-i18n="ip.step3.title">检查全球可达性</b>
+            <span data-i18n="ip.step3.desc">官方会核实新 IP 是否可从所有大洲访问。</span>
+          </li>
+          <li>
+            <b data-i18n="ip.step4.title">删除原有 IP</b>
+            <span data-i18n="ip.step4.desc">检查通过后原 IP 会被删除，请及时更新 DNS、SSH 和防火墙配置。</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide-section">
+        <h2 data-i18n="ip.notesTitle">注意事项</h2>
+        <ul class="guide-list">
+          <li data-i18n="ip.note1">所有 VPS 数据都会保留，但官方仍建议提前备份，以防万一。</li>
+          <li data-i18n="ip.note2">提交后会创建新的支持工单，并发送自动回复邮件；请仔细阅读邮件中的处理说明。</li>
+          <li data-i18n="ip.note3">费用与规则可能调整，以登录后的官方页面和账单为准。</li>
+        </ul>
+      </section>
+
+      <div class="guide-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <p data-i18n-html="ip.migrationNote">
+          如需跨机房免费迁移，可登录
+          <a href="{kiwivm_url}" target="_blank" rel="noopener noreferrer">KiwiVM</a>，
+          在左侧使用 <strong>Migrate to another DC</strong>。
+        </p>
+      </div>
+    </article>
+  </main>

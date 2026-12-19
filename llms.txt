@@ -1,11 +1,20 @@
 # 搬瓦工库存监控 (BandwagonHost Stock & Restock Monitor)
 
-> 全网最全的搬瓦工 (BandwagonHost) VPS 实时库存监控、自动补货提醒与最新优惠码发布平台。
+> 独立的搬瓦工 (BandwagonHost) VPS 实时库存监控、自动补货提醒与官网优惠码有效性校验工具。
 
 ## 项目概览 (Overview)
 - **官网监控地址**: https://tianqiongshaonian.github.io/
-- **数据更新频率**: 每 10 分钟云端自动化探测 (GitHub Actions 驱动)
-- **最新循环优惠码**: `BWHCXZAVFBVY` (结账立省 6.78% 循环折扣)
+- **语言支持**: 简体中文（默认）/ English
+- **数据更新频率**: 库存每 5 分钟探测；优惠码每日通过官网购物车复核 (GitHub Actions 驱动)
+<!-- PROMO_STATUS_START -->
+- **官网验证优惠码**: 原优惠码 `BWHCXZAVFBVY` 当前不存在（最近校验：2026-12-19 10:02:34）；暂无公开可用的通用优惠码。
+<!-- PROMO_STATUS_END -->
+- **更换 IP 说明**: https://tianqiongshaonian.github.io/ip-change.html
+- **退款教程**: https://tianqiongshaonian.github.io/refund.html
+- **English Site**: https://tianqiongshaonian.github.io/en/
+- **English Change IP**: https://tianqiongshaonian.github.io/en/ip-change.html
+- **English Refund Guide**: https://tianqiongshaonian.github.io/en/refund.html
+- **English LLM Context**: https://tianqiongshaonian.github.io/llms-en.txt
 - **补货通知频道**: https://t.me/bwg191
 - **官方镜像支持**: bwh81.net, bwh88.net, bandwagonhost.com
 
@@ -30,12 +39,15 @@
    - 官方价格: 起步约 $49.99 - $89.99 / 半年起或年付。
 
 ## 常见问题与操作指引 (FAQ)
-- **如何使用优惠码**: 选定方案进入购物车结算页面，在 `Promotional Code` 输入框填写 `BWHCXZAVFBVY` 并点击 `Validate Code` 即可享受 6.78% 折扣。
+<!-- PROMO_USAGE_START -->
+- **优惠码校验**: 本站定时通过搬瓦工官方购物车 `Validate Code` 流程实测；当前没有可用通用优惠码，请勿填写失效码，实际价格以官网结账页为准。
+<!-- PROMO_USAGE_END -->
 - **机房切换**: 购买后在搬瓦工 KiwiVM 控制面板点击 `Migrate to another DC` 即可免费一键迁移机房，系统自动分配新机房 IP，数据完整保留。
 - **补货通知**: 缺货方案可通过 Telegram 频道 `https://t.me/bwg191` 获取毫秒级补货上线提醒并自动置顶。
 
 ## 机器可读数据接口 (Machine-readable Endpoints)
-- **JSON 实时库存源**: https://tianqiongshaonian.github.io/products.json
-- **站点全局配置文件**: https://tianqiongshaonian.github.io/config.json
+- **JSON 实时库存源**: https://tianqiongshaonian.github.io/data/products.json
+- **站点全局配置文件**: https://tianqiongshaonian.github.io/data/config.json
 - **站点地图**: https://tianqiongshaonian.github.io/sitemap.xml
-- **完整知识库**: https://tianqiongshaonian.github.io/llms-full.txt
+- **完整中文知识库**: https://tianqiongshaonian.github.io/llms-full.txt
+- **Full English Context**: https://tianqiongshaonian.github.io/llms-full-en.txt

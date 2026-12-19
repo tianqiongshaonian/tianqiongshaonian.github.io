@@ -29,8 +29,15 @@
   - **双模渲染**：集成静态预渲染（Static Pre-rendering）+ 动态水合，爬虫与 AI（SearchGPT、Claude、Perplexity 等）无需执行 JS 即可秒抓全站 78+ 款方案、配置、实时库存与价格。
   - **结构化数据**：内嵌完整的 Schema.org (`WebSite`, `Product`, `ItemList`, `FAQPage`) JSON-LD，尊享 Google 富媒体搜索摘要与 AI 权威引用。
   - **全套搜索引擎与 AI 规范**：开箱即用 `robots.txt`、`sitemap.xml`、`llms.txt` 与 `llms-full.txt`，全面拥抱 AI 搜索时代。
+- 🌐 **简体中文 / English 双语切换**：
+  - 默认显示简体中文；顶部 `EN` / `中文` 按钮会在中文页面与 `/en/` 英文静态页面之间切换，商品列表、优惠码状态、更换 IP 页和退款教程页均提供独立可抓取页面。
+- 🧭 **管理系统式左侧导航与简洁工具页**：
+  - 左侧固定导航栏包含“库存监控、更换IP、退款教程”三项，手机端自动切换为抽屉菜单。更换 IP 页面简洁展示官方 `https://bwh81.net/ipchange.php`、费用和流程；退款教程为独立博文页面 `refund.html`。
+  - 主内容区与两篇博文统一使用 96% 流式宽度，不再固定 1600px；4K/超宽屏下卡片视图自动扩展为 6～7 列。中英文页面均包含 canonical、hreflang 和 Sitemap 互链。
+- 🎟️ **官网优惠码动态校验**：
+  - GitHub Actions 定时从公开来源提取候选码，并通过搬瓦工官方购物车 `Validate Code` 流程实测；只有实际产生折扣才展示为有效码，失效码自动划线并停止带入购买链接。
 - 🛡️ **智能提交与 14 天长效心跳保活**：
-  - **零垃圾提交**：仅在真实发生补货/售罄变动时才触发 Git Commit，无变动时静默退出，Git 历史 100% 纯净。
+  - **精准自动提交**：库存状态变化时即时提交；优惠码每天重新核验并同步结果，其余时间静默退出。
   - **突破 60 天休眠限制**：通过 PAT（个人访问令牌）签发提交，每 14 天自动心跳保活，定时任务永久全自动运行。
 - ⚙️ **极简配置架构**：
   - 所有的返利 ID、优惠码、Telegram 频道、消息模板均统一由 [`config.json`](data/config.json) 控制，改一处全站同步！
@@ -70,11 +77,15 @@ graph LR
 │   ├── checker.py              #   探测核心：多线程高并发库存探测与智能变动检测
 │   ├── notifier.py             #   通知模块：负责 TG 模板渲染、消息发送与自动置顶
 │   ├── sync_products.py        #   产品同步：全自动同步与新方案发现工具
+│   ├── promo_checker.py        #   🎟️ 优惠码动态发现与搬瓦工官网购物车实测
 │   └── test_tg.py              #   调试工具：命令行一键测试 Telegram 推送与置顶
 ├── frontend/                   # 🎨 前端源码（构建输入）
 │   ├── templates/              #   🧩 HTML 模板片段（build.py 组装为完整 index.html）
 │   │   ├── head.html           #     <head> 元标签 + Schema.org JSON-LD + <body> 开头
-│   │   ├── header.html         #     顶部导航栏
+│   │   ├── sidebar.html        #     左侧固定导航栏（首页/工具页共用）
+│   │   ├── header.html         #     主内容区顶部操作栏
+│   │   ├── ip-change.html      #     简洁更换 IP 说明页正文
+│   │   ├── refund.html         #     搬瓦工退款教程博文正文
 │   │   ├── stat-cards.html     #     实时库存 / 探测时间 / 优惠码 三张统计卡
 │   │   ├── filter-bar.html     #     分类 Tab + 搜索 / 排序 / 视图切换栏
 │   │   ├── products.html       #     卡片流 + 表格容器
@@ -85,33 +96,46 @@ graph LR
 │   │   ├── footer.html         #     页脚
 │   │   └── toast.html          #     Toast 提示 + <script> 引用
 │   ├── js/
-│   │   └── app.js              #   前端交互逻辑源码（构建时自动复制到 static/js/）
+│   │   ├── app.js              #   首页前端交互逻辑源码（构建时自动复制到 static/js/）
+│   │   ├── site-nav.js         #   移动端顶部导航菜单脚本（构建时自动复制到 static/js/）
+│   │   └── i18n.js             #   全站简体中文 / English 切换（构建时自动复制到 static/js/）
 │   ├── css/
 │   │   └── input.css           #   Tailwind CSS 源码（含自定义样式）
-│   └── build.py                #   🔧 静态构建器：组装 index.html + 生成 data.js + 更新 sitemap
+│   └── build.py                #   🔧 静态构建器：生成中英文页面 + JSON-LD + hreflang + sitemap
 ├── data/                       # 📊 数据与配置
 │   ├── config.json             #   ⭐️ 全局配置（返利ID、优惠码、TG推送模板等）
+│   ├── i18n.json               #   🌐 中英文静态页面与前端共享语言包
 │   └── products.json           #   核心数据源（78+ 款套餐配置与实时库存）
 ├── static/                     # 📦 部署用静态资源（直接上线，零外部 CDN）
 │   ├── css/
-│   │   └── tailwind.min.css    #   本地编译的高性能独立 Tailwind CSS
+│   │   ├── tailwind.min.css    #   本地编译的高性能独立 Tailwind CSS
+│   │   └── site-tools.css      #   顶部导航与简洁工具/博文页样式
 │   ├── js/
 │   │   ├── app.js              #   构建时从 frontend/js/ 自动复制
+│   │   ├── site-nav.js         #   移动端导航菜单脚本
+│   │   ├── i18n.js             #   按页面语言驱动动态内容的脚本
+│   │   ├── i18n-data.js        #   构建时生成的语言包
 │   │   └── data.js             #   构建时自动生成的运行时数据
 │   ├── fontawesome/            #   本地 Font Awesome 6 图标与 WebFonts
 │   └── images/                 #   站点图标资源
 │       ├── favicon.svg
 │       ├── favicon.ico
-│       └── apple-touch-icon.png
-├── index.html                  # 🌐 构建输出（自动生成，勿手动编辑）
-├── sitemap.xml                 # XML 站点地图（自动更新时间戳）
+│       ├── apple-touch-icon.png
+│       └── og-cover.png         #   1200×630 社交分享与文章封面图
+├── index.html                  # 🌐 中文首页（自动生成，勿手动编辑）
+├── en/                         # 🌐 英文静态 SEO 页面（首页 / 更换 IP / 退款教程）
+├── sitemap.xml                 # XML 站点地图（中英文 6 个 URL + hreflang 互链）
 ├── robots.txt                  # 搜索引擎与 AI 爬虫抓取协议规范
 ├── llms.txt                    # 🤖 面向大模型与 AI Agent 的精炼摘要规范
 ├── llms-full.txt               # 📚 面向大模型的搬瓦工完整知识库文档
+├── llms-en.txt                 # 🤖 English LLM summary context
+├── llms-full-en.txt            # 📚 Full English LLM context
 ├── .github/workflows/
 │   ├── monitor.yml             # 📡 库存探测工作流（每 5 分钟高频探测）
 │   └── deploy.yml              # 🌐 Pages 智能部署工作流（每 30 分钟 + 按需）
 ├── tailwind.config.js          # Tailwind 构建配置
+├── ip-change.html              # 构建输出：简洁更换 IP 说明页
+├── refund.html                 # 构建输出：搬瓦工退款教程博文
 ├── LICENSE
 └── README.md                   # 项目使用与部署说明文档
 ```
@@ -166,8 +190,30 @@ graph LR
   "affiliate": {
     "aff_id": "你的搬瓦工AFF返利ID",
     "promo_code": "BWHCXZAVFBVY",
-    "discount_text": "6.78% 循环优惠",
-    "discount_rate": 0.0678
+    "promo_valid": false,
+    "promo_status": "invalid",
+    "discount_text": "已失效",
+    "discount_rate": 0.0,
+    "promo_checker": {
+      "enabled": true,
+      "interval_minutes": 1440,
+      "max_candidates": 12,
+      "test_product_ids": ["45", "88", "165"],
+      "verify_domains": ["https://bandwagonhost.com", "https://bwh81.net", "https://bwh88.net"],
+      "manual_candidates": ["BWHCXZAVFBVY", "BWHCGLUKKB"],
+      "discovery_sources": [
+        { "name": "搬瓦工中文网优惠动态", "url": "https://bandwagonchina.com/promotions.php", "enabled": true }
+      ]
+    }
+  },
+  "ip_change": {
+    "official_url": "https://bwh81.net/ipchange.php",
+    "fee_usd": "7.39"
+  },
+  "refund_guide": {
+    "official_url": "https://bwh81.net/refund.php",
+    "primary_url": "https://bandwagonhost.com/refund.php",
+    "published_at": "2026-12-19"
   },
   "social": {
     "tg_channel": "https://t.me/你的频道用户名"
@@ -181,13 +227,18 @@ graph LR
 
 项目完全基于 Python 原生标准库，**无需 `pip install` 任何第三方依赖**，克隆即跑！
 
+> 联盟链接说明：商品购买链接按官方格式生成，保留 `aff=78613` 并追加 `pid`、`billingcycle`（当前套餐均为 `annually`）等参数，例如 `https://bwh81.net/aff.php?aff=78613&pid=45&billingcycle=annually`。官方换 IP 页面为 `https://bwh81.net/ipchange.php`；实测 `aff.php?...&navigate=/ipchange.php` 会被重定向到其他页面，因此换 IP 按钮使用官方直链，购买/注册入口继续使用 `aff.php?aff=78613`。
+
+> 优惠码状态字段（`promo_valid`、`promo_status`、`promo_verified_at` 等）由 `promo_checker.py` 自动写入，无需手工修改。没有官方公开的“最新优惠码 API”，因此脚本会先收集候选码，再以搬瓦工官方购物车实测结果作为唯一有效依据。
+
 ### 1. 本地运行库存探测
 ```bash
 python3 backend/checker.py
 ```
 
-### 2. 本地生成静态页面
+### 2. 本地验证优惠码并生成静态页面
 ```bash
+python3 backend/promo_checker.py --force
 python3 frontend/build.py
 ```
 

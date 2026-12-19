@@ -1,5 +1,6 @@
-  <!-- 主体内容 (宽屏 1600px) -->
-  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5 flex-1 w-full space-y-4">
+  <!-- 主体内容（96% 流式宽度） -->
+  <main class="site-container mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5 flex-1 w-full space-y-4">
+    <h1 class="seo-h1" data-i18n="h1.home">搬瓦工库存监控与 BandwagonHost VPS 实时库存、优惠码查询</h1>
 
     <!-- 顶部状态与优惠码卡片 -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -7,10 +8,10 @@
       <!-- 统计卡片 1: 实时库存 -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div class="space-y-0.5 sm:space-y-1">
-          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">实时库存情况</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider" data-i18n="stats.liveStock">实时库存情况</span>
           <div class="flex items-baseline space-x-2">
             <span id="statInStock" class="text-2xl sm:text-3xl font-black text-emerald-600">{in_stock_count}</span>
-            <span class="text-xs sm:text-sm text-slate-400 font-medium">/ <span id="statTotal">{total_count}</span> 款有货</span>
+            <span class="text-xs sm:text-sm text-slate-400 font-medium">/ <span id="statTotal">{total_count}</span> <span data-i18n="stats.inStockSuffix">款有货</span></span>
           </div>
         </div>
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
@@ -21,11 +22,11 @@
       <!-- 统计卡片 2: 监控状态 -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div class="space-y-0.5 sm:space-y-1">
-          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">云端监控状态</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider" data-i18n="stats.cloudMonitor">云端监控状态</span>
           <div class="flex items-center space-x-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot inline-block shrink-0" style="width: 8px; height: 8px;"></span>
-            <span class="text-sm sm:text-base font-bold text-slate-800">实时探测中</span>
-            <span class="text-[11px] font-medium text-slate-400">/ 7×24小时探测</span>
+            <span class="text-sm sm:text-base font-bold text-slate-800" data-i18n="stats.liveChecking">实时探测中</span>
+            <span class="text-[11px] font-medium text-slate-400" data-i18n="stats.alwaysOn">/ 7×24小时探测</span>
           </div>
         </div>
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
@@ -34,19 +35,20 @@
       </div>
 
       <!-- 统计卡片 3: 优惠码一键复制 -->
-      <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex items-center justify-between sm:col-span-2 lg:col-span-1">
+      <div id="promo" class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex items-center justify-between sm:col-span-2 lg:col-span-1">
         <div class="space-y-1">
           <div class="flex items-center space-x-2">
-            <span class="text-xs font-semibold text-blue-100 uppercase tracking-wider">最新循环优惠码</span>
-            <span id="discountTag" class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-medium text-white">{escape(disc_text)}</span>
+            <span id="promoCardHeading" class="text-xs font-semibold text-blue-100 uppercase tracking-wider">{escape(promo_heading)}</span>
+            <span id="discountTag" class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-medium text-white">{escape(promo_badge_text)}</span>
           </div>
           <div class="flex items-center space-x-2 pt-0.5">
-            <code id="promoCodeText" class="text-lg sm:text-xl font-mono font-bold tracking-wider text-amber-200">{escape(promo_code)}</code>
-            <button onclick="copyPromoCode()" id="copyBtn" class="px-2.5 py-1 rounded-md bg-white text-blue-700 hover:bg-blue-50 text-xs font-semibold transition active:scale-95 flex items-center space-x-1 shadow-sm shrink-0">
+            <code id="promoCodeText" class="{promo_code_class}" title="{escape(promo_status_title)}">{escape(promo_code_display)}</code>
+            <button onclick="copyPromoCode()" id="copyBtn" class="px-2.5 py-1 rounded-md bg-white text-blue-700 hover:bg-blue-50 text-xs font-semibold transition active:scale-95 flex items-center space-x-1 shadow-sm shrink-0"{promo_copy_disabled}>
               <i class="fa-regular fa-copy"></i>
-              <span id="copyBtnLabel">复制</span>
+              <span id="copyBtnLabel">{escape(promo_copy_label)}</span>
             </button>
           </div>
+          <p id="promoStatusText" class="text-[11px] text-blue-100 leading-tight">{escape(promo_status_text)}</p>
         </div>
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/15 text-white flex items-center justify-center text-lg sm:text-xl shrink-0">
           <i class="fa-solid fa-ticket"></i>

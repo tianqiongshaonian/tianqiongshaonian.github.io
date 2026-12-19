@@ -3,3 +3,4 @@
 __pycache__/
 .cache/
 .has_stock_change
+.has_promo_change

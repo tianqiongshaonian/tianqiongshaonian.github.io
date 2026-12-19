@@ -9,15 +9,157 @@ window.appConfig = {
   "affiliate": {
     "aff_id": "78613",
     "promo_code": "BWHCXZAVFBVY",
-    "discount_text": "6.78% 循环优惠",
-    "discount_rate": 0.0678
+    "discount_text": "已失效",
+    "discount_rate": 0.0,
+    "promo_valid": false,
+    "promo_status": "invalid",
+    "promo_message": "The promotion code entered does not exist",
+    "promo_verified_at": "2026-12-19 10:02:34",
+    "promo_verified_domain": "https://bandwagonhost.com",
+    "promo_checked_product_id": "45",
+    "promo_recurring": false,
+    "promo_checker": {
+      "enabled": true,
+      "interval_minutes": 1440,
+      "timeout_seconds": 20,
+      "max_candidates": 12,
+      "test_product_ids": [
+        "45",
+        "88",
+        "165"
+      ],
+      "verify_domains": [
+        "https://bandwagonhost.com",
+        "https://bwh81.net",
+        "https://bwh88.net"
+      ],
+      "manual_candidates": [
+        "BWHCXZAVFBVY",
+        "BWHCGLUKKB",
+        "BWHNCXNVXV",
+        "BWHCCNCXVV",
+        "BWHWYWWYVY"
+      ],
+      "discovery_sources": [
+        {
+          "name": "搬瓦工中文网优惠动态",
+          "url": "https://bandwagonchina.com/promotions.php",
+          "enabled": true
+        },
+        {
+          "name": "BandwagonHost中文网优惠码",
+          "url": "https://www.bandwagonhost.net/10733.html",
+          "enabled": true
+        },
+        {
+          "name": "搬瓦工优惠码汇总",
+          "url": "https://www.banwagongcn.com/1327.html",
+          "enabled": true
+        },
+        {
+          "name": "Bing最新搬瓦工优惠码搜索",
+          "url": "https://www.bing.com/search?format=rss&q=%E6%90%AC%E7%93%A6%E5%B7%A5+%E4%BC%98%E6%83%A0%E7%A0%81+BWH&count=20",
+          "enabled": true
+        },
+        {
+          "name": "VPS叮优惠码汇总",
+          "url": "https://vpsding.com/coupons/",
+          "enabled": true
+        },
+        {
+          "name": "GitHub搬瓦工优惠码项目",
+          "url": "https://github.com/wtxfr92/bandwagon-coupon",
+          "enabled": true
+        },
+        {
+          "name": "GitHub BandwagonHost Promo Codes",
+          "url": "https://github.com/bandwagonhost-promo-codes",
+          "enabled": true
+        }
+      ]
+    },
+    "promo_last_check": {
+      "checked_at": "2026-12-19 10:02:34",
+      "candidate_count": 8,
+      "valid_count": 0,
+      "results": [
+        {
+          "code": "BWHCXZAVFBVY",
+          "status": "invalid",
+          "message": "The promotion code entered does not exist",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHCGLUKKB",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHNCXNVXV",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHCCNCXVV",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHWYWWYVY",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHNY2022",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWHZCCWCCZ",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        },
+        {
+          "code": "BWH3HYATVBJW",
+          "status": "expired",
+          "message": "The promotion code entered has expired",
+          "domain": "https://bandwagonhost.com",
+          "product_id": "45"
+        }
+      ]
+    }
+  },
+  "ip_change": {
+    "official_url": "https://bwh81.net/ipchange.php",
+    "fee_usd": "7.39",
+    "updated_at": "2026-12-19"
+  },
+  "refund_guide": {
+    "official_url": "https://bwh81.net/refund.php",
+    "primary_url": "https://bandwagonhost.com/refund.php",
+    "published_at": "2026-12-19",
+    "updated_at": "2026-12-19"
   },
   "social": {
     "tg_channel": "https://t.me/bwg191"
   },
   "telegram": {
     "auto_pin": true,
-    "template": "🎉 <b>搬瓦工补货提醒 (Restock Alert)</b>\n\n📦 <b>方案名称</b>：{name}\n⚡️ <b>线路类型</b>：{circuit_type}\n💻 <b>配置规格</b>：{cpu}核 CPU / {memory} 内存 / {ssd} SSD\n🌐 <b>流量带宽</b>：{band} / {bandwidth}\n🏢 <b>机房节点</b>：{datacenter}\n💵 <b>官方价格</b>：<b>${price} / {billing_cycle}</b>\n🎟 <b>优惠码</b>：<code>{promo_code}</code> ({discount_text})\n\n👉 <a href=\"{buy_url}\"><b>【点击立即直达抢购】</b></a>\n🌐 <a href=\"{site_url}\"><b>【查看更多方案库存监控】</b></a>"
+    "template": "🎉 <b>搬瓦工补货提醒 (Restock Alert)</b>\n\n📦 <b>方案名称</b>：{name}\n⚡️ <b>线路类型</b>：{circuit_type}\n💻 <b>配置规格</b>：{cpu}核 CPU / {memory} 内存 / {ssd} SSD\n🌐 <b>流量带宽</b>：{band} / {bandwidth}\n🏢 <b>机房节点</b>：{datacenter}\n💵 <b>官方价格</b>：<b>${price} / {billing_cycle}</b>\n🎟 <b>优惠码</b>：{promo_line}\n\n👉 <a href=\"{buy_url}\"><b>【点击立即直达抢购】</b></a>\n🌐 <a href=\"{site_url}\"><b>【查看更多方案库存监控】</b></a>",
+    "out_of_stock_template": "❄️ <b>搬瓦工断货/售罄提醒 (Out of Stock)</b>\n\n📦 <b>方案名称</b>：{name}\n⚡️ <b>线路类型</b>：{circuit_type}\n💻 <b>配置规格</b>：{cpu}核 CPU / {memory} 内存 / {ssd} SSD\n🌐 <b>流量带宽</b>：{band} / {bandwidth}\n🏢 <b>机房节点</b>：{datacenter}\n💵 <b>官方价格</b>：${price} / {billing_cycle}\n\n⚠️ 该热门方案现已断货下架。持续关注本频道，一旦补货将第一时间推送！\n🌐 <a href=\"{site_url}\"><b>【查看更多在售方案监控】</b></a>"
   },
   "monitor": {
     "check_domain": "https://bwh81.net"
@@ -39,7 +181,7 @@ window.appData = {
     "bandwidth": "1Gbps",
     "datacenter": "DC3 CN2/DC2 AO/DC8 ZNET/弗里蒙特/新泽西/纽约/温哥华/荷兰DC2",
     "price": "49.99",
-    "status": 1,
+    "status": 0,
     "tags": [
       "recommend",
       "kvm"
@@ -149,7 +291,7 @@ window.appData = {
     "bandwidth": "2.5Gbps",
     "datacenter": "5个CN2 GIA-E机房（洛杉矶DC6/DC9/圣何塞/纽约/温哥华）+日本软银+荷兰联通等共15个机房",
     "price": "169.99",
-    "status": 1,
+    "status": 0,
     "tags": [
       "recommend",
       "cn2gia"
@@ -313,7 +455,7 @@ window.appData = {
     "bandwidth": "2.5Gbps",
     "datacenter": "DC5 SLA 机房（三网优质线路，电商级 99.99% SLA，每两周可免费换一次 IP）",
     "price": "239.99",
-    "status": 1,
+    "status": 0,
     "tags": [
       "recommend",
       "cn2gia"
@@ -915,7 +1057,7 @@ window.appData = {
     "bandwidth": "1Gbps",
     "datacenter": "迪拜、DC6 CN2 GIA-E、DC9 CN2 GIA、日本软银等 14 个机房",
     "price": "169.99",
-    "status": 1,
+    "status": 0,
     "tags": [],
     "recommended": 0,
     "billing_cycle": "年付"

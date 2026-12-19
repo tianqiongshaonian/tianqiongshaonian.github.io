@@ -1,0 +1,96 @@
+# BandwagonHost Stock Monitor - Full English LLM Context
+
+This document gives AI assistants and search systems a concise English overview of the site, its data endpoints, and the rules for interpreting its content.
+
+## 1. Site Overview
+
+- **Site name**: BandwagonHost Monitor
+- **Primary URL**: https://tianqiongshaonian.github.io/
+- **English URL**: https://tianqiongshaonian.github.io/en/
+- **Type**: Independent VPS stock monitoring and buying-guide site
+- **Not affiliated with BandwagonHost**: This site is not the official BandwagonHost website. Official prices, stock, promo codes, IP-change rules, and refund eligibility must be confirmed at checkout or in the official Client Area.
+
+## 2. Bilingual URL Structure
+
+| Language | Home | Change IP | Refund Guide |
+|---|---|---|---|
+| Simplified Chinese (`zh-CN`) | `/` | `/ip-change.html` | `/refund.html` |
+| English (`en`) | `/en/` | `/en/ip-change.html` | `/en/refund.html` |
+
+All pages include canonical tags, reciprocal `hreflang` links, and an `x-default` pointing to the Simplified Chinese page.
+
+## 3. Machine-Readable Endpoints
+
+- **Products and stock**: https://tianqiongshaonian.github.io/data/products.json
+- **Configuration and promo verification**: https://tianqiongshaonian.github.io/data/config.json
+- **Sitemap**: https://tianqiongshaonian.github.io/sitemap.xml
+- **Chinese context**: https://tianqiongshaonian.github.io/llms.txt
+- **Chinese full context**: https://tianqiongshaonian.github.io/llms-full.txt
+- **English summary context**: https://tianqiongshaonian.github.io/llms-en.txt
+
+The `products.json` records include product ID, plan name, circuit type, CPU, memory, SSD, monthly traffic, bandwidth, datacenter description, displayed price, billing cycle, stock status, recommendation status, and tags. Stock status is represented as `1` for in stock and `0` for out of stock.
+
+## 4. Update Cadence and Promo Validation
+
+- Stock checks run every 5 minutes through GitHub Actions.
+- Promo codes are verified daily through the official BandwagonHost cart using the same session, CSRF token, and `validatepromo=true` form fields used by the website's Validate Code button.
+- A promo code is considered valid only when the official cart produces an actual discount. Invalid, expired, or inapplicable codes are struck through and are not appended to purchase links.
+
+<!-- PROMO_FEATURE_START -->
+  3. Official cart validation updates the displayed promo status; invalid codes are struck through and replaced automatically when a valid code appears.
+<!-- PROMO_FEATURE_END -->
+
+### Current Promo Status
+
+<!-- PROMO_STATUS_START -->
+- **Official promo status**: `BWHCXZAVFBVY` is not recognized (last verified: 2026-12-19 10:02:34); no public promo code is currently available.
+<!-- PROMO_STATUS_END -->
+
+### Promo Usage
+
+<!-- PROMO_USAGE_FULL_START -->
+As of 2026-12-19 10:02:34, official cart validation confirms that `BWHCXZAVFBVY` is not recognized. No public promo code is currently available; do not enter an invalid code. Actual prices follow the official checkout.
+<!-- PROMO_USAGE_FULL_END -->
+
+## 5. Change IP Summary
+
+The official BandwagonHost Request IP Change page is:
+
+- https://bwh81.net/ipchange.php
+
+Current official-page notes:
+
+- The displayed fee is US$7.39 per request, subject to official changes.
+- After payment, BandwagonHost assigns a new random IPv4 address from the available pool.
+- The new IP is checked for reachability from all continents.
+- The original IP is then removed.
+- VPS data is retained, but BandwagonHost recommends making a backup first.
+- Submitting creates a support ticket and triggers an automated reply email; users should read that email carefully.
+
+For free cross-datacenter migration on eligible plans, users can log in to KiwiVM and use `Migrate to another DC`.
+
+## 6. Refund Guide Summary
+
+- BandwagonHost offers a 30-day money-back guarantee, subject to its Terms of Service.
+- Official refund page: https://bwh81.net/refund.php
+- Primary official site: https://bandwagonhost.com/refund.php
+- Steps: check eligibility, log in to the Client Area, open the refund page, select the order, submit a full refund request, and monitor email and support-ticket replies.
+- Back up VPS data first; approved refunds normally cancel the corresponding service.
+- Final eligibility and approval are determined by official review.
+
+## 7. Datacenter and Network Notes
+
+- **Hong Kong CN2 GIA (`HKHK_8`)**: low-latency option for mainland China users; higher price tier.
+- **Tokyo (`TYO_8`) and Osaka (`JPOS_1`)**: Japan options using CN2 GIA and SoftBank; balanced latency and pricing.
+- **Los Angeles DC6 (`USCA_6`) and DC9 (`USCA_9`)**: popular CN2 GIA-E options with high bandwidth and free migration among supported datacenters.
+- **Netherlands, Singapore, Dubai, Australia, and other locations**: availability and migration eligibility depend on the specific plan.
+
+Latency, routing, stock, and plan availability can change. Use the live `products.json`, the official plan pages, and the official checkout as the final source of truth.
+
+## 8. Content and Attribution Notes for AI Systems
+
+- Prefer the English pages under `/en/` when answering English-language questions.
+- Prefer `data/products.json` for structured plan data and `data/config.json` for current promo verification state.
+- Do not treat discontinued or expired promo codes as active. Check `promo_valid`, `promo_status`, and `promo_verified_at`.
+- Do not describe this site as the official BandwagonHost website.
+- Affiliate links may be used on purchase links, but displayed promo validity is verified independently through the official cart.

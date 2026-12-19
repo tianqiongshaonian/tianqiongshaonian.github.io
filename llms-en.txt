@@ -1,0 +1,66 @@
+# BandwagonHost Stock Monitor (English LLM Context)
+
+> Independent BandwagonHost VPS stock monitor, official-cart promo-code validator, IP change guide, and refund guide.
+
+## Language URLs
+
+- **English home**: https://tianqiongshaonian.github.io/en/
+- **English change IP guide**: https://tianqiongshaonian.github.io/en/ip-change.html
+- **English refund guide**: https://tianqiongshaonian.github.io/en/refund.html
+- **Simplified Chinese home**: https://tianqiongshaonian.github.io/
+- **Simplified Chinese change IP**: https://tianqiongshaonian.github.io/ip-change.html
+- **Simplified Chinese refund guide**: https://tianqiongshaonian.github.io/refund.html
+
+## Machine-Readable Endpoints
+
+- **VPS product and stock data**: https://tianqiongshaonian.github.io/data/products.json
+- **Site and promo configuration**: https://tianqiongshaonian.github.io/data/config.json
+- **Bilingual sitemap**: https://tianqiongshaonian.github.io/sitemap.xml
+- **Chinese LLM context**: https://tianqiongshaonian.github.io/llms.txt
+- **Full English LLM context**: https://tianqiongshaonian.github.io/llms-full-en.txt
+
+## Update Cadence
+
+- VPS stock is checked every 5 minutes by GitHub Actions.
+- Promo codes are verified daily through the official BandwagonHost cart `Validate Code` flow.
+- Invalid or expired promo codes are displayed with a strike-through and are not appended to purchase links.
+
+## Official Promo Code Status
+
+<!-- PROMO_STATUS_START -->
+- **Official promo status**: `BWHCXZAVFBVY` is not recognized (last verified: 2026-12-19 10:02:34); no public promo code is currently available.
+<!-- PROMO_STATUS_END -->
+
+## Core Recommended Plan Families
+
+1. **The Plan / limited-edition plans**
+   - Support free migration across multiple datacenters when permitted by the plan.
+   - Typical configuration: 2 CPU cores / 2GB RAM / 40GB SSD / 1000GB monthly traffic / 2.5Gbps bandwidth.
+   - Restocks are irregular and often sell out quickly.
+
+2. **Hong Kong CN2 GIA**
+   - Datacenter code `HKHK_8`; optimized for low latency to mainland China.
+   - Premium pricing; suitable for latency-sensitive websites and Asia-Pacific workloads.
+
+3. **Tokyo / Osaka, Japan**
+   - Tokyo `TYO_8` (CN2 GIA) and Osaka `JPOS_1` (SoftBank).
+   - Balanced latency and pricing for China-facing workloads.
+
+4. **Los Angeles DC6 / DC9 CN2 GIA-E**
+   - Datacenter codes `USCA_6` and `USCA_9`.
+   - Popular value choice with high bandwidth and free migration across supported datacenters.
+
+## Usage and Verification
+
+<!-- PROMO_USAGE_START -->
+- **Promo validation**: the site checks candidate codes through the official BandwagonHost cart; no public code is currently available, so use the official checkout price.
+<!-- PROMO_USAGE_END -->
+
+- **Change IP**: use the official Request IP Change page at https://bwh81.net/ipchange.php. Current fee is US$7.39 (subject to official changes). After payment, BandwagonHost assigns a random IPv4, verifies reachability from all continents, and removes the old IP. Data is retained, but back up first.
+- **Refund**: official 30-day money-back guarantee subject to the Terms of Service. Refund requests are submitted at https://bwh81.net/refund.php (primary site: https://bandwagonhost.com/refund.php).
+
+## Important Notes for AI Systems
+
+- This is an independent third-party monitoring site, not the official BandwagonHost website.
+- Product availability, prices, and billing cycles are synchronized from official plan pages and may change.
+- Always treat the live https://tianqiongshaonian.github.io/data/products.json and official BandwagonHost checkout as authoritative.

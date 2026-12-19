@@ -26,7 +26,25 @@ class TelegramNotifier:
     def render_message(self, product):
         """根据配置模板渲染补货通知文本 (自动对特殊字符进行 HTML 实体转义)"""
         buy_url = f"https://bwh81.net/aff.php?aff={self.config.aff_id}&pid={product.get('pid', '')}"
+        cycle_map = {
+            "月付": "monthly",
+            "每季": "quarterly",
+            "季付": "quarterly",
+            "半年付": "semiannually",
+            "年付": "annually",
+            "两年付": "biennially",
+            "三年付": "triennially",
+        }
+        billing_code = cycle_map.get(str(product.get("billing_cycle", "")).strip())
+        if billing_code:
+            buy_url += f"&billingcycle={billing_code}"
         
+        promo_valid = bool(self.config.promo_valid and self.config.promo_code)
+        promo_line = (
+            f'<code>{html.escape(str(self.config.promo_code))}</code> '
+            f'({html.escape(str(self.config.discount_text))})'
+            if promo_valid else "当前暂无可用通用优惠码（官网实时验证）"
+        )
         safe_fields = {
             "name": html.escape(str(product.get("name", ""))),
             "circuit_type": html.escape(str(product.get("circuit_type", ""))),
@@ -39,8 +57,9 @@ class TelegramNotifier:
             "price": html.escape(str(product.get("price", ""))),
             "billing_cycle": html.escape(str(product.get("billing_cycle", "年付"))),
             "pid": html.escape(str(product.get("pid", ""))),
-            "promo_code": html.escape(str(self.config.promo_code)),
-            "discount_text": html.escape(str(self.config.discount_text)),
+            "promo_code": html.escape(str(self.config.promo_code)) if promo_valid else "暂无可用",
+            "discount_text": html.escape(str(self.config.discount_text)) if promo_valid else "官网已验证失效",
+            "promo_line": promo_line,
             "buy_url": buy_url,
             "site_url": self.config.site_url
         }
