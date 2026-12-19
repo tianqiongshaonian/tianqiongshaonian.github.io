@@ -679,12 +679,20 @@ section[id],
   line-height: 1.48;
 }
 
-.guide-steps span {
+.guide-steps li > span {
   display: block;
   margin-top: 0.08rem;
   color: #64748b;
   font-size: 0.79rem;
   line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.guide-steps a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 
 .guide-list {
