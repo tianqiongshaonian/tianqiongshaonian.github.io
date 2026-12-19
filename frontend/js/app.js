@@ -12,6 +12,15 @@ let searchQuery = '';
 // 从 localStorage 读取用户偏好（排序与视图模式）
 let currentSort = localStorage.getItem('bwh_stock_sort') || 'default';
 let currentView = localStorage.getItem('bwh_stock_view') || (window.innerWidth < 1024 ? 'card' : 'table');
+const CARD_ONLY_VIEWPORT = window.matchMedia('(max-width: 1023px)');
+
+function isCardOnlyViewport() {
+  return CARD_ONLY_VIEWPORT.matches;
+}
+
+function getEffectiveView() {
+  return isCardOnlyViewport() ? 'card' : currentView;
+}
 
 
 function i18nT(key, vars) {
@@ -335,7 +344,7 @@ function renderAll() {
 
   noResults.classList.add('hidden');
 
-  if (currentView === 'table') {
+  if (getEffectiveView() === 'table') {
     tableContainer.classList.remove('hidden');
     cardContainer.classList.add('hidden');
     renderTable(filtered);
@@ -544,6 +553,7 @@ function renderCards(products) {
 }
 
 function switchView(view) {
+  if (isCardOnlyViewport()) return;
   currentView = view;
   localStorage.setItem('bwh_stock_view', view);
   updateViewToggleButtons();
@@ -553,7 +563,8 @@ function switchView(view) {
 function updateViewToggleButtons() {
   const cardBtn = document.getElementById('viewCardBtn');
   const tableBtn = document.getElementById('viewTableBtn');
-  if (currentView === 'card') {
+  if (!cardBtn || !tableBtn) return;
+  if (getEffectiveView() === 'card') {
     cardBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-xs transition';
     tableBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 transition';
   } else {
@@ -666,5 +677,15 @@ document.addEventListener('site-language-change', () => {
   updatePromoUi();
   renderAll();
 });
+
+const handleViewportChange = () => {
+  updateViewToggleButtons();
+  renderAll();
+};
+if (CARD_ONLY_VIEWPORT.addEventListener) {
+  CARD_ONLY_VIEWPORT.addEventListener('change', handleViewportChange);
+} else {
+  CARD_ONLY_VIEWPORT.addListener(handleViewportChange);
+}
 
 init();

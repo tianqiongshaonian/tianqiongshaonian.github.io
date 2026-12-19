@@ -383,6 +383,14 @@ section[id],
 }
 
 @media (max-width: 1023px) {
+  .view-switcher {
+    display: none;
+  }
+
+  .site-main-column #tableViewContainer {
+    display: none !important;
+  }
+
   .site-main-column {
     margin-left: 0;
     width: 100%;
