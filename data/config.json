@@ -13,7 +13,7 @@
     "promo_valid": false,
     "promo_status": "invalid",
     "promo_message": "The promotion code entered does not exist",
-    "promo_verified_at": "2026-12-19 10:02:34",
+    "promo_verified_at": "2026-12-20 10:10:37",
     "promo_verified_domain": "https://bandwagonhost.com",
     "promo_checked_product_id": "45",
     "promo_recurring": false,
@@ -78,7 +78,7 @@
       ]
     },
     "promo_last_check": {
-      "checked_at": "2026-12-19 10:02:34",
+      "checked_at": "2026-12-20 10:10:37",
       "candidate_count": 8,
       "valid_count": 0,
       "results": [
