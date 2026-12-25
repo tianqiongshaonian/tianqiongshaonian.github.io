@@ -13,8 +13,8 @@
     "promo_valid": false,
     "promo_status": "invalid",
     "promo_message": "The promotion code entered does not exist",
-    "promo_verified_at": "2026-12-25 04:39:20",
-    "promo_verified_domain": "https://bwh81.net",
+    "promo_verified_at": "2026-12-26 07:53:54",
+    "promo_verified_domain": "https://bandwagonhost.com",
     "promo_checked_product_id": "45",
     "promo_recurring": false,
     "promo_checker": {
@@ -78,7 +78,7 @@
       ]
     },
     "promo_last_check": {
-      "checked_at": "2026-12-25 04:39:20",
+      "checked_at": "2026-12-26 07:53:54",
       "candidate_count": 8,
       "valid_count": 0,
       "results": [
@@ -86,56 +86,56 @@
           "code": "BWHCXZAVFBVY",
           "status": "invalid",
           "message": "The promotion code entered does not exist",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHCGLUKKB",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHNCXNVXV",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHCCNCXVV",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHWYWWYVY",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHNY2022",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWHZCCWCCZ",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         },
         {
           "code": "BWH3HYATVBJW",
           "status": "expired",
           "message": "The promotion code entered has expired",
-          "domain": "https://bwh81.net",
+          "domain": "https://bandwagonhost.com",
           "product_id": "45"
         }
       ]
